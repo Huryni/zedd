@@ -11,7 +11,6 @@ const plans = [
       "Design exclusivo responsivo (mobile + desktop)",
       "Formulário de contato (WhatsApp ou e-mail)",
       "SEO básico incluso (meta tags, performance)",
-      "Código-fonte 100% entregue",
       "3 rodadas de revisão",
     ],
   },
@@ -102,8 +101,8 @@ export function Pricing() {
                   className="inline-flex items-center gap-1.5 rounded-full mb-4"
                   style={{
                     padding: "4px 12px",
-                    background: "rgba(196,181,253,0.15)",
-                    border: "1px solid rgba(196,181,253,0.25)",
+                    background: "rgba(var(--purple-300-rgb),0.15)",
+                    border: "1px solid rgba(var(--purple-300-rgb),0.25)",
                     fontSize: "0.7rem",
                     fontWeight: 700,
                     letterSpacing: "0.1em",
@@ -178,15 +177,15 @@ export function Pricing() {
                   width: "100%",
                   ...(plan.highlight
                     ? {
-                        background: "var(--grad-main)",
-                        color: "#ffffff",
+                        background: "var(--color-tertiary)",
+                        color: "var(--ink)",
                         border: "none",
-                        boxShadow: "0 4px 30px rgba(124,58,237,0.4)",
+                        boxShadow: "0 4px 30px rgba(var(--tertiary-rgb),0.4)",
                       }
                     : {
                         background: "rgba(255,255,255,0.05)",
                         color: "rgba(255,255,255,0.75)",
-                        border: "1px solid rgba(124,58,237,0.3)",
+                        border: "1px solid rgba(var(--purple-500-rgb),0.3)",
                       }),
                 }}
               >

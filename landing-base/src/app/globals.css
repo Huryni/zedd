@@ -1,27 +1,8 @@
 @import "tailwindcss";
+@import "./colors.css";
 
-/* ─── MUTARE DESIGN SYSTEM ─────────────────────────────────────── */
+/* ─── ZEDD DESIGN SYSTEM ───────────────────────────────────────── */
 :root {
-  --ink:        #0A0618;
-  --ink-2:      #130B2E;
-  --ink-3:      #1E1248;
-  --purple-900: #2D1B8E;
-  --purple-700: #4A27B0;
-  --purple-500: #7C3AED;
-  --purple-400: #9B6EF7;
-  --purple-300: #C4B5FD;
-  --purple-200: #DDD6FE;
-  --purple-100: #EDE9FE;
-  --purple-50:  #F5F3FF;
-  --cream:      #F8F5FF;
-  --white:      #FFFFFF;
-
-  --grad-main: linear-gradient(135deg, #2D1B8E 0%, #7C3AED 55%, #C4B5FD 100%);
-  --grad-dark: linear-gradient(135deg, #0A0618 0%, #1E1248 50%, #2D1B8E 100%);
-
-  --color-primary:   #7C3AED;
-  --color-secondary: #C4B5FD;
-
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
   --ease-spring:    cubic-bezier(0.34, 1.56, 0.64, 1);
 }
@@ -92,7 +73,7 @@ h1, h2, h3, h4 {
 .section-divider {
   width: 100%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(124,58,237,0.4), transparent);
+  background: linear-gradient(90deg, transparent, rgba(var(--purple-500-rgb),0.4), transparent);
 }
 
 /* ─── REVEAL ANIMATIONS ─────────────────────────────────────────── */
@@ -109,27 +90,6 @@ h1, h2, h3, h4 {
 .reveal-delay-5 { transition-delay: 0.5s; }
 
 /* ─── KEYFRAMES ─────────────────────────────────────────────────── */
-@keyframes float1 {
-  0%, 100% { transform: translate(0,0) scale(1); }
-  33%       { transform: translate(40px,-30px) scale(1.05); }
-  66%       { transform: translate(-20px, 20px) scale(0.97); }
-}
-@keyframes float2 {
-  0%, 100% { transform: translate(0,0) scale(1); }
-  50%       { transform: translate(-35px, 25px) scale(1.08); }
-}
-@keyframes float3 {
-  0%, 100% { transform: translate(0,0) scale(1); }
-  40%       { transform: translate(25px,-20px) scale(1.04); }
-}
-@keyframes pulse-glow {
-  0%, 100% { opacity: 0.6; transform: scale(1); }
-  50%       { opacity: 1;   transform: scale(1.1); }
-}
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0.3; }
-}
 @keyframes scroll-bounce {
   0%, 100% { transform: translateX(-50%) translateY(0); }
   50%       { transform: translateX(-50%) translateY(6px); }
@@ -139,7 +99,7 @@ h1, h2, h3, h4 {
 .service-card {
   position: relative;
   background: rgba(255,255,255,0.025);
-  border: 1px solid rgba(124,58,237,0.15);
+  border: 1px solid rgba(var(--purple-500-rgb),0.15);
   border-radius: 20px;
   padding: 36px 30px;
   overflow: hidden;
@@ -150,7 +110,7 @@ h1, h2, h3, h4 {
   position: absolute;
   top: 0; left: 0; right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(196,181,253,0.3), transparent);
+  background: linear-gradient(90deg, transparent, rgba(var(--purple-300-rgb),0.3), transparent);
   opacity: 0;
   transition: opacity 0.3s ease;
 }
@@ -159,25 +119,25 @@ h1, h2, h3, h4 {
   position: absolute;
   inset: 0;
   border-radius: 20px;
-  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(124,58,237,0.1) 0%, transparent 70%);
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(var(--purple-500-rgb),0.1) 0%, transparent 70%);
   opacity: 0;
   transition: opacity 0.3s ease;
   pointer-events: none;
 }
-.service-card:hover { border-color: rgba(124,58,237,0.45); background: rgba(124,58,237,0.06); transform: translateY(-6px); }
+.service-card:hover { border-color: rgba(var(--purple-500-rgb),0.45); background: rgba(var(--purple-500-rgb),0.06); transform: translateY(-6px); }
 .service-card:hover::before { opacity: 1; }
 .service-card:hover::after  { opacity: 1; }
 
 .service-card-featured {
-  background: linear-gradient(135deg, rgba(74,39,176,0.3) 0%, rgba(124,58,237,0.2) 100%);
-  border-color: rgba(124,58,237,0.4);
+  background: linear-gradient(135deg, rgba(var(--purple-700-rgb),0.3) 0%, rgba(var(--purple-500-rgb),0.2) 100%);
+  border-color: rgba(var(--purple-500-rgb),0.4);
 }
 
 .service-icon-wrap {
   width: 52px; height: 52px;
   border-radius: 14px;
-  background: rgba(124,58,237,0.15);
-  border: 1px solid rgba(124,58,237,0.25);
+  background: rgba(var(--purple-500-rgb),0.15);
+  border: 1px solid rgba(var(--purple-500-rgb),0.25);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -186,15 +146,15 @@ h1, h2, h3, h4 {
 }
 .service-card:hover .service-icon-wrap {
   filter: brightness(1.4);
-  box-shadow: 0 0 20px rgba(124,58,237,0.25);
+  box-shadow: 0 0 20px rgba(var(--purple-500-rgb),0.25);
 }
 
 /* ─── STATS BAND ─────────────────────────────────────────────────── */
 .stats-band {
   padding: 80px 24px;
-  background: linear-gradient(135deg, rgba(45,27,142,0.35) 0%, rgba(10,6,24,0) 50%, rgba(124,58,237,0.15) 100%);
-  border-top: 1px solid rgba(124,58,237,0.12);
-  border-bottom: 1px solid rgba(124,58,237,0.12);
+  background: linear-gradient(135deg, rgba(var(--purple-900-rgb),0.35) 0%, rgba(var(--ink-rgb),0) 50%, rgba(var(--purple-500-rgb),0.15) 100%);
+  border-top: 1px solid rgba(var(--purple-500-rgb),0.12);
+  border-bottom: 1px solid rgba(var(--purple-500-rgb),0.12);
 }
 
 /* ─── ABOUT ─────────────────────────────────────────────────────── */
@@ -206,7 +166,7 @@ h1, h2, h3, h4 {
 
 /* ─── FAQ ───────────────────────────────────────────────────────── */
 .faq-item {
-  border-bottom: 1px solid rgba(124,58,237,0.15);
+  border-bottom: 1px solid rgba(var(--purple-500-rgb),0.15);
 }
 .faq-item summary {
   list-style: none;
@@ -228,8 +188,8 @@ h1, h2, h3, h4 {
 .faq-toggle {
   width: 32px; height: 32px;
   border-radius: 50%;
-  background: rgba(124,58,237,0.15);
-  border: 1px solid rgba(124,58,237,0.25);
+  background: rgba(var(--purple-500-rgb),0.15);
+  border: 1px solid rgba(var(--purple-500-rgb),0.25);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -240,7 +200,7 @@ h1, h2, h3, h4 {
 }
 .faq-item[open] summary .faq-toggle {
   transform: rotate(45deg);
-  background: rgba(124,58,237,0.25);
+  background: rgba(var(--purple-500-rgb),0.25);
 }
 
 /* ─── DIFF CARDS ────────────────────────────────────────────────── */
@@ -251,19 +211,19 @@ h1, h2, h3, h4 {
   padding: 28px;
   border-radius: 16px;
   background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(124,58,237,0.12);
+  border: 1px solid rgba(var(--purple-500-rgb),0.12);
   transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease-out-quart);
 }
 .diff-card:hover {
-  background: rgba(124,58,237,0.07);
-  border-color: rgba(124,58,237,0.3);
+  background: rgba(var(--purple-500-rgb),0.07);
+  border-color: rgba(var(--purple-500-rgb),0.3);
   transform: translateY(-3px);
 }
 .diff-icon {
   width: 44px; height: 44px;
   border-radius: 12px;
-  background: rgba(124,58,237,0.15);
-  border: 1px solid rgba(124,58,237,0.2);
+  background: rgba(var(--purple-500-rgb),0.15);
+  border: 1px solid rgba(var(--purple-500-rgb),0.2);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -277,17 +237,17 @@ h1, h2, h3, h4 {
   border-radius: 20px;
   padding: 36px 30px;
   background: rgba(255,255,255,0.025);
-  border: 1px solid rgba(124,58,237,0.2);
+  border: 1px solid rgba(var(--purple-500-rgb),0.2);
   transition: border-color 0.3s ease, transform 0.3s var(--ease-out-quart);
 }
 .pricing-dark-card:hover {
-  border-color: rgba(124,58,237,0.5);
+  border-color: rgba(var(--purple-500-rgb),0.5);
   transform: translateY(-4px);
 }
 .pricing-dark-card-highlight {
-  background: linear-gradient(135deg, rgba(74,39,176,0.4) 0%, rgba(124,58,237,0.25) 100%);
-  border-color: rgba(124,58,237,0.5);
-  box-shadow: 0 0 60px rgba(124,58,237,0.2);
+  background: linear-gradient(135deg, rgba(var(--purple-700-rgb),0.4) 0%, rgba(var(--purple-500-rgb),0.25) 100%);
+  border-color: rgba(var(--purple-500-rgb),0.5);
+  box-shadow: 0 0 60px rgba(var(--purple-500-rgb),0.2);
 }
 
 /* ─── TESTIMONIALS (DARK) ────────────────────────────────────────── */
@@ -295,11 +255,11 @@ h1, h2, h3, h4 {
   border-radius: 20px;
   padding: 32px;
   background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(124,58,237,0.15);
+  border: 1px solid rgba(var(--purple-500-rgb),0.15);
   transition: border-color 0.3s ease, transform 0.3s var(--ease-out-quart);
 }
 .testimonial-card:hover {
-  border-color: rgba(124,58,237,0.4);
+  border-color: rgba(var(--purple-500-rgb),0.4);
   transform: translateY(-4px);
 }
 

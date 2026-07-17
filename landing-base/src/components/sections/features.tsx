@@ -1,8 +1,10 @@
+import { colors } from "@/config/colors";
+
 const services = [
   {
-    color: "#9B6EF7",
-    bgColor: "rgba(124,58,237,0.15)",
-    borderColor: "rgba(124,58,237,0.25)",
+    color: colors.purple400,
+    bgColor: "rgba(var(--purple-500-rgb),0.15)",
+    borderColor: "rgba(var(--purple-500-rgb),0.25)",
     icon: (
       <svg fill="none" stroke="currentColor" strokeWidth="1.75" viewBox="0 0 24 24" style={{ width: 24, height: 24 }}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -65,9 +67,9 @@ const services = [
     featured: false,
   },
   {
-    color: "#C4B5FD",
-    bgColor: "rgba(196,181,253,0.12)",
-    borderColor: "rgba(196,181,253,0.2)",
+    color: colors.purple300,
+    bgColor: "rgba(var(--purple-300-rgb),0.12)",
+    borderColor: "rgba(var(--purple-300-rgb),0.2)",
     icon: (
       <svg fill="none" stroke="currentColor" strokeWidth="1.75" viewBox="0 0 24 24" style={{ width: 24, height: 24 }}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
@@ -145,7 +147,7 @@ export function Features() {
               <p
                 style={{
                   fontSize: "0.9rem",
-                  color: s.featured ? "rgba(196,181,253,0.65)" : "rgba(255,255,255,0.45)",
+                  color: s.featured ? "rgba(var(--purple-300-rgb),0.65)" : "rgba(255,255,255,0.45)",
                   lineHeight: 1.7,
                 }}
               >

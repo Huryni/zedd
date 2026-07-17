@@ -1,0 +1,8 @@
+@terminal {
+    --a: 10;
+    --b: 20;
+    --c: a + b; /* Resolve automaticamente --a e --b */
+    --d: a * b; /* Resolve 10 * 20 = 200 */
+    print: concat("Soma: ", var(--c));
+    print: concat("Multiplicação: ", var(--d));
+}

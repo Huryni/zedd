@@ -1,7 +1,7 @@
 const testimonials = [
   {
     quote:
-      "A Mutare transformou completamente nossa presença online. A landing page ficou muito além do que esperávamos — conversão subiu 3x em duas semanas.",
+      "A ZEDD transformou completamente nossa operação digital. O sistema entregue foi muito além do que esperávamos — nossa produtividade cresceu de verdade.",
     author: "Rafael Mendes",
     role: "CEO, Startify",
   },
@@ -19,7 +19,7 @@ const testimonials = [
   },
   {
     quote:
-      "Design refinado, código limpo e entrega impecável. A Mutare entende que estética e performance andam juntas.",
+      "Tecnologia sólida, comunicação clara e entrega impecável. A ZEDD entende que estratégia e execução andam juntas.",
     author: "Larissa Fonseca",
     role: "Head de Marketing, Nubia",
   },

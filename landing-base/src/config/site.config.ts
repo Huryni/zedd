@@ -1,10 +1,11 @@
 import { FEATURE_PRESETS } from "@/config/tier-presets";
+import { colors } from "@/config/colors";
 import type { SiteConfig } from "@/types/tier";
 
 export const siteConfig: SiteConfig = {
   client: {
-    name: "Mutare Design Studio",
-    slug: "mutare",
+    name: "ZEDD",
+    slug: "zedd",
   },
 
   tier: "hyper",
@@ -14,8 +15,9 @@ export const siteConfig: SiteConfig = {
   },
 
   theme: {
-    primaryColor: "#7C3AED",
-    secondaryColor: "#C4B5FD",
+    primaryColor: colors.purple500,
+    secondaryColor: colors.purple300,
+    tertiaryColor: colors.tertiary,
     fontDisplay: "var(--font-display)",
     fontBody: "var(--font-body)",
   },

@@ -4,10 +4,6 @@ const faqs = [
     a: "Em média de 3 a 7 dias úteis dependendo da complexidade. Após o briefing você recebe uma previsão exata de entrega antes de começarmos.",
   },
   {
-    q: "Vocês entregam o código-fonte do projeto?",
-    a: "Sim! Todos os arquivos, código e assets são entregues a você ao final. Você fica com propriedade total de tudo o que foi criado.",
-  },
-  {
     q: "Como funciona o processo de criação?",
     a: "Briefing → proposta → aprovação → desenvolvimento → revisões → entrega. Você participa de cada etapa e aprova antes do próximo passo.",
   },

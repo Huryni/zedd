@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import { Inter, Sora } from "next/font/google";
+import { Inter, Bree_Serif } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site.config";
 import { Navbar } from "@/components/navbar";
 import { RevealScript } from "@/components/reveal-script";
 
-const fontDisplay = Sora({
+const fontDisplay = Bree_Serif({
   variable: "--font-display",
   subsets: ["latin"],
+  weight: "400",
 });
 
 const fontBody = Inter({
@@ -17,7 +18,7 @@ const fontBody = Inter({
 
 export const metadata: Metadata = {
   title: siteConfig.client.name,
-  description: "Do design à entrega — landing pages, sistemas e identidade visual para sua marca dominar o digital.",
+  description: "Tecnologia e inovação digital para negócios que buscam crescimento, escalabilidade e destaque no cenário nacional.",
 };
 
 export default function RootLayout({
@@ -33,6 +34,7 @@ export default function RootLayout({
         {
           "--color-primary": siteConfig.theme.primaryColor,
           "--color-secondary": siteConfig.theme.secondaryColor,
+          "--color-tertiary": siteConfig.theme.tertiaryColor,
         } as React.CSSProperties
       }
     >

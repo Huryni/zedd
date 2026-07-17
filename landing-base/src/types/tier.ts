@@ -39,6 +39,7 @@ export interface SiteConfig {
   theme: {
     primaryColor: string;
     secondaryColor: string;
+    tertiaryColor: string;
     fontDisplay: string;
     fontBody: string;
   };

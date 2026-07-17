@@ -1,5 +1,4 @@
 const stats = [
-  { number: "100%", label: "Código-fonte entregue" },
   { number: "48h",  label: "Resposta garantida" },
   { number: "7",      label: "Dias de prazo médio" },
   { number: "∞",    label: "Revisões até aprovar" },

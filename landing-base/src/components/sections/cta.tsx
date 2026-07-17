@@ -1,3 +1,5 @@
+import { colors } from "@/config/colors";
+
 export function Cta() {
   return (
     <section
@@ -13,9 +15,9 @@ export function Cta() {
             overflow: "hidden",
             padding: "80px 60px",
             textAlign: "center",
-            background: "linear-gradient(135deg, #1E1248 0%, #2D1B8E 40%, #4A27B0 70%, #7C3AED 100%)",
-            border: "1px solid rgba(196,181,253,0.2)",
-            boxShadow: "0 0 120px rgba(124,58,237,0.3), inset 0 1px 0 rgba(255,255,255,0.08)",
+            background: `linear-gradient(135deg, ${colors.ink3} 0%, ${colors.purple900} 40%, ${colors.purple700} 70%, ${colors.purple500} 100%)`,
+            border: "1px solid rgba(var(--purple-300-rgb),0.2)",
+            boxShadow: "0 0 120px rgba(var(--purple-500-rgb),0.3), inset 0 1px 0 rgba(255,255,255,0.08)",
           }}
         >
           {/* Deco orbs */}
@@ -31,7 +33,7 @@ export function Cta() {
             className="absolute rounded-full pointer-events-none"
             style={{
               width: 200, height: 200,
-              background: "radial-gradient(circle, rgba(196,181,253,0.08) 0%, transparent 70%)",
+              background: "radial-gradient(circle, rgba(var(--purple-300-rgb),0.08) 0%, transparent 70%)",
               bottom: -60, left: -40,
             }}
           />
@@ -64,7 +66,7 @@ export function Cta() {
                 style={{
                   width: 6, height: 6,
                   borderRadius: "50%",
-                  background: "#C4B5FD",
+                  background: colors.purple300,
                   flexShrink: 0,
                   display: "inline-block",
                 }}
@@ -82,16 +84,16 @@ export function Cta() {
                 lineHeight: 1.08,
               }}
             >
-              Pronto para transformar
+              Pronto para acelerar
               <br />
-              sua presença digital?
+              o seu negócio?
             </h2>
 
             <p
               className="mx-auto"
               style={{
                 fontSize: "1.1rem",
-                color: "rgba(196,181,253,0.7)",
+                color: "rgba(var(--purple-300-rgb),0.7)",
                 maxWidth: 460,
                 marginBottom: 44,
                 lineHeight: 1.65,
@@ -109,9 +111,9 @@ export function Cta() {
                   fontFamily: "var(--font-display)",
                   fontSize: "1rem",
                   padding: "16px 32px",
-                  color: "var(--purple-900)",
-                  background: "#ffffff",
-                  boxShadow: "0 4px 30px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.5)",
+                  color: "var(--ink)",
+                  background: "var(--color-tertiary)",
+                  boxShadow: "0 4px 30px rgba(var(--tertiary-rgb),0.35), inset 0 1px 0 rgba(255,255,255,0.4)",
                 }}
               >
                 <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
@@ -120,7 +122,7 @@ export function Cta() {
                 WhatsApp
               </a>
               <a
-                href="mailto:contato@mutaredesign.com"
+                href="mailto:contato@zedd.com.br"
                 className="inline-flex items-center gap-2.5 rounded-full font-semibold no-underline transition-all duration-200"
                 style={{
                   fontFamily: "var(--font-display)",
@@ -139,14 +141,14 @@ export function Cta() {
             </div>
 
             <div className="flex items-center justify-center gap-2" style={{ fontSize: "0.85rem" }}>
-              {["Instagram", "Behance", "LinkedIn"].map((label, i) => (
+              {["Instagram", "LinkedIn", "GitHub"].map((label, i) => (
                 <span key={label} className="flex items-center gap-2">
-                  {i > 0 && <span style={{ color: "rgba(124,58,237,0.4)" }}>·</span>}
+                  {i > 0 && <span style={{ color: "rgba(var(--purple-500-rgb),0.4)" }}>·</span>}
                   <a
                     href="#"
                     className="no-underline transition-all duration-200"
                     style={{
-                      color: "rgba(196,181,253,0.55)",
+                      color: "rgba(var(--purple-300-rgb),0.55)",
                       padding: "4px 10px",
                       borderRadius: 100,
                     }}

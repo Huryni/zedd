@@ -1,0 +1,54 @@
+/* ─── ZEDD · CORES GLOBAIS ──────────────────────────────────────────
+   Fonte única das cores do site. Para trocar uma cor da marca, mude
+   só aqui — o resto do CSS e dos componentes referencia estas
+   variáveis. Espelha src/config/colors.ts (usado nos poucos lugares
+   em JS/TS que precisam do valor bruto, como arrays de paleta).
+
+   Precisa de transparência? Não escreva rgba(176,99,255,0.4) com
+   números fixos — use rgba(var(--purple-500-rgb), 0.4). Assim, ao
+   trocar --purple-500 aqui, todo lugar que usa a versão "-rgb"
+   acompanha automaticamente.
+   ────────────────────────────────────────────────────────────────── */
+:root {
+  /* Tons de tinta (fundos escuros) */
+  --ink:   #0D0A17;
+  --ink-2: #170F2A;
+  --ink-3: #2A1050;
+
+  /* Rampa de roxo da marca */
+  --purple-900: #390067;
+  --purple-700: #5C1C96;
+  --purple-500: #B063FF;
+  --purple-400: #C081FF;
+  --purple-300: #D0A3FF;
+  --purple-200: #DFC2FF;
+  --purple-100: #EDDDFF;
+  --purple-50:  #F7F1FF;
+
+  /* Neutros */
+  --cream: #F1F0EC;
+  --white: #FFFFFF;
+
+  /* Cor terciária — usada nos botões/CTAs de maior destaque */
+  --tertiary: #3ECF8E;
+
+  /* Mesmos tons acima, como tripla "R,G,B" — para usar dentro de
+     rgba(var(--x-rgb), alpha) em vez de números fixos. */
+  --ink-rgb:        13,10,23;
+  --purple-900-rgb: 57,0,103;
+  --purple-700-rgb: 92,28,150;
+  --purple-500-rgb: 176,99,255;
+  --purple-400-rgb: 192,129,255;
+  --purple-300-rgb: 208,163,255;
+  --tertiary-rgb:   62,207,142;
+
+  /* Gradientes derivados da rampa acima */
+  --grad-main: linear-gradient(135deg, var(--purple-900) 0%, var(--purple-500) 55%, var(--purple-300) 100%);
+  --grad-dark: linear-gradient(135deg, var(--ink) 0%, var(--ink-3) 50%, var(--purple-900) 100%);
+
+  /* Aliases semânticos (o tema do cliente em site.config.ts pode
+     sobrescrever estes três em runtime — ver layout.tsx) */
+  --color-primary:   var(--purple-500);
+  --color-secondary: var(--purple-300);
+  --color-tertiary:  var(--tertiary);
+}

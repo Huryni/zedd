@@ -7,7 +7,7 @@ export function Footer() {
     <footer
       style={{
         padding: "28px 24px",
-        borderTop: "1px solid rgba(124,58,237,0.12)",
+        borderTop: "1px solid rgba(var(--purple-500-rgb),0.12)",
         background: "var(--ink)",
       }}
     >
@@ -19,26 +19,35 @@ export function Footer() {
           href="#"
           className="flex items-center gap-2.5 no-underline"
         >
-          <img
-            src="/mutari-logo.jpg"
-            alt="Mutare"
+          <span
             style={{
               height: 26,
               width: 26,
               borderRadius: "50%",
-              objectFit: "cover",
+              background: "var(--cream)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              flexShrink: 0,
               opacity: 0.8,
             }}
-          />
+          >
+            <img
+              src="/zedd-logo.png"
+              alt="ZEDD"
+              style={{ height: 15, width: 15, objectFit: "contain" }}
+            />
+          </span>
           <span
             style={{
               fontFamily: "var(--font-display)",
               fontSize: "0.9rem",
               fontWeight: 600,
               color: "rgba(255,255,255,0.5)",
+              letterSpacing: "0.02em",
             }}
           >
-            mutare design studio
+            ZEDD
           </span>
         </a>
 

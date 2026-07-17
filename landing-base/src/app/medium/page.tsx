@@ -12,8 +12,8 @@ const sections: SectionKey[] = [
 ];
 
 export const metadata = {
-  title: "Mutare — Medium",
-  description: "Landing page Mutare nível Medium: todas as seções essenciais com stats e sobre.",
+  title: "ZEDD — Medium",
+  description: "Landing page ZEDD nível Medium: todas as seções essenciais com stats e sobre.",
 };
 
 export default function MediumPage() {

@@ -1,3 +1,5 @@
+import { colors } from "@/config/colors";
+
 const perks = [
   {
     icon: (
@@ -34,10 +36,10 @@ const perks = [
 ];
 
 const palette = [
-  { hex: "#2D1B8E", label: "Deep" },
-  { hex: "#7C3AED", label: "Core" },
-  { hex: "#C4B5FD", label: "Light" },
-  { hex: "#F8F5FF", label: "Soft" },
+  { hex: colors.purple900, label: "Deep" },
+  { hex: colors.purple500, label: "Core" },
+  { hex: colors.purple300, label: "Light" },
+  { hex: colors.cream, label: "Soft" },
 ];
 
 export function About() {
@@ -64,13 +66,13 @@ export function About() {
               borderRadius: 28,
               overflow: "hidden",
               aspectRatio: "1",
-              boxShadow: "0 32px 80px rgba(45,27,142,0.3), 0 0 0 1px rgba(124,58,237,0.15)",
+              boxShadow: "0 32px 80px rgba(var(--purple-900-rgb),0.3), 0 0 0 1px rgba(var(--purple-500-rgb),0.15)",
             }}
           >
             {/* Tile 1: mini UI mockup */}
             <div
               style={{
-                background: "linear-gradient(145deg, #1E1248 0%, #2D1B8E 100%)",
+                background: `linear-gradient(145deg, ${colors.ink3} 0%, ${colors.purple900} 100%)`,
                 padding: 18,
                 display: "flex",
                 flexDirection: "column",
@@ -90,8 +92,8 @@ export function About() {
               <div
                 style={{
                   height: 26, width: "78%", borderRadius: 7,
-                  background: "rgba(124,58,237,0.55)",
-                  border: "1px solid rgba(196,181,253,0.35)",
+                  background: "rgba(var(--purple-500-rgb),0.55)",
+                  border: "1px solid rgba(var(--purple-300-rgb),0.35)",
                   marginTop: 3,
                 }}
               />
@@ -110,21 +112,21 @@ export function About() {
               }}
             >
               <div>
-                <p style={{ fontFamily: "var(--font-display)", fontSize: "0.55rem", fontWeight: 700, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(10,6,24,0.3)" }}>
+                <p style={{ fontFamily: "var(--font-display)", fontSize: "0.55rem", fontWeight: 700, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.3)" }}>
                   Display
                 </p>
                 <p style={{ fontFamily: "var(--font-display)", fontSize: "3.2rem", fontWeight: 900, color: "var(--ink)", lineHeight: 1, letterSpacing: "-0.04em" }}>
                   Aa
                 </p>
               </div>
-              <div style={{ borderTop: "1px solid rgba(10,6,24,0.1)", paddingTop: 12 }}>
-                <p style={{ fontSize: "0.55rem", fontWeight: 700, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(10,6,24,0.3)" }}>
+              <div style={{ borderTop: "1px solid rgba(var(--ink-rgb),0.1)", paddingTop: 12 }}>
+                <p style={{ fontSize: "0.55rem", fontWeight: 700, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(var(--ink-rgb),0.3)" }}>
                   Body
                 </p>
                 <p style={{ fontFamily: "var(--font-display)", fontSize: "0.72rem", fontWeight: 700, color: "var(--ink)", lineHeight: 1.5, marginTop: 5 }}>
                   Sora × Inter
                 </p>
-                <p style={{ fontSize: "0.68rem", color: "rgba(10,6,24,0.45)", lineHeight: 1.5 }}>
+                <p style={{ fontSize: "0.68rem", color: "rgba(var(--ink-rgb),0.45)", lineHeight: 1.5 }}>
                   tipografia que comunica.
                 </p>
               </div>
@@ -133,7 +135,7 @@ export function About() {
             {/* Tile 3: code art */}
             <div
               style={{
-                background: "#080514",
+                background: "#0B0813",
                 padding: 16,
                 fontFamily: "'Courier New', Courier, monospace",
                 fontSize: "0.68rem",
@@ -142,26 +144,26 @@ export function About() {
               }}
             >
               <p style={{ color: "rgba(255,255,255,0.2)", fontSize: "0.56rem", letterSpacing: "0.1em", marginBottom: 6 }}>
-                // mutare.config.ts
+                // zedd.config.ts
               </p>
               <p>
-                <span style={{ color: "#9B6EF7" }}>const </span>
+                <span style={{ color: colors.purple400 }}>const </span>
                 <span style={{ color: "#fff" }}>brand </span>
                 <span style={{ color: "rgba(255,255,255,0.35)" }}>= {"{"}</span>
               </p>
               <p>
                 <span style={{ color: "rgba(255,255,255,0.35)" }}>{"  "}craft: </span>
-                <span style={{ color: "#C4B5FD" }}>"pixel-perfect"</span>
+                <span style={{ color: colors.purple300 }}>"pixel-perfect"</span>
                 <span style={{ color: "rgba(255,255,255,0.35)" }}>,</span>
               </p>
               <p>
                 <span style={{ color: "rgba(255,255,255,0.35)" }}>{"  "}prazo: </span>
-                <span style={{ color: "#C4B5FD" }}>"3–7 dias"</span>
+                <span style={{ color: colors.purple300 }}>"3–7 dias"</span>
                 <span style={{ color: "rgba(255,255,255,0.35)" }}>,</span>
               </p>
               <p>
                 <span style={{ color: "rgba(255,255,255,0.35)" }}>{"  "}result: </span>
-                <span style={{ color: "#7C3AED" }}>✓</span>
+                <span style={{ color: colors.purple500 }}>✓</span>
               </p>
               <p style={{ color: "rgba(255,255,255,0.35)" }}>{"}"}</p>
             </div>
@@ -195,10 +197,10 @@ export function About() {
             style={{
               bottom: -16, right: -16,
               background: "#ffffff",
-              border: "1px solid rgba(124,58,237,0.15)",
+              border: "1px solid rgba(var(--purple-500-rgb),0.15)",
               borderRadius: 16,
               padding: "14px 20px",
-              boxShadow: "0 8px 32px rgba(45,27,142,0.15)",
+              boxShadow: "0 8px 32px rgba(var(--purple-900-rgb),0.15)",
             }}
           >
             <strong
@@ -215,13 +217,13 @@ export function About() {
             >
               Est. 2026
             </strong>
-            <span style={{ fontSize: "0.72rem", color: "rgba(10,6,24,0.45)" }}>Mutare Design Studio</span>
+            <span style={{ fontSize: "0.72rem", color: "rgba(var(--ink-rgb),0.45)" }}>ZEDD</span>
           </div>
         </div>
 
         {/* Text */}
         <div>
-          <span className="eyebrow eyebrow-dark reveal">Sobre a Mutare</span>
+          <span className="eyebrow eyebrow-dark reveal">Sobre a ZEDD</span>
           <h2
             className="reveal reveal-delay-1"
             style={{
@@ -233,7 +235,7 @@ export function About() {
               lineHeight: 1.1,
             }}
           >
-            Design que
+            Inovação que
             <br />
             <span
               style={{
@@ -243,14 +245,14 @@ export function About() {
                 backgroundClip: "text",
               }}
             >
-              transforma negócios
+              impulsiona negócios
             </span>
           </h2>
-          <p className="reveal reveal-delay-2" style={{ fontSize: "1.05rem", color: "rgba(10,6,24,0.6)", lineHeight: 1.8, marginTop: 20 }}>
-            A Mutare nasceu para transformar a presença digital de negócios com design estratégico e desenvolvimento de alto nível. Cada projeto é tratado com atenção total — do primeiro briefing à entrega final.
+          <p className="reveal reveal-delay-2" style={{ fontSize: "1.05rem", color: "rgba(var(--ink-rgb),0.6)", lineHeight: 1.8, marginTop: 20 }}>
+            A ZEDD atua em tecnologia e inovação digital, oferecendo soluções inteligentes para negócios que buscam crescimento, escalabilidade e destaque no cenário nacional. Unimos estratégia, automação, análise de dados e desenvolvimento digital para gerar avanços ágeis, seguros e eficientes.
           </p>
-          <p className="reveal reveal-delay-3" style={{ fontSize: "1.05rem", color: "rgba(10,6,24,0.6)", lineHeight: 1.8, marginTop: 14 }}>
-            Combinamos estética refinada com performance técnica para entregar soluções que não apenas impressionam, mas convertem visitantes em clientes reais.
+          <p className="reveal reveal-delay-3" style={{ fontSize: "1.05rem", color: "rgba(var(--ink-rgb),0.6)", lineHeight: 1.8, marginTop: 14 }}>
+            Criamos sistemas, plataformas e automações que impulsionam empresas para níveis superiores — ajudando organizações a operar com mais inteligência, produtividade e preparo para os desafios da economia atual.
           </p>
 
           <div
@@ -266,15 +268,15 @@ export function About() {
                   gap: 12,
                   padding: 16,
                   borderRadius: 12,
-                  background: "rgba(124,58,237,0.06)",
-                  border: "1px solid rgba(124,58,237,0.12)",
+                  background: "rgba(var(--purple-500-rgb),0.06)",
+                  border: "1px solid rgba(var(--purple-500-rgb),0.12)",
                 }}
               >
                 <div
                   style={{
                     width: 32, height: 32,
                     borderRadius: 8,
-                    background: "rgba(124,58,237,0.12)",
+                    background: "rgba(var(--purple-500-rgb),0.12)",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",

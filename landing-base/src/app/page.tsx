@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { colors } from "@/config/colors";
 
 const tiers = [
   {
@@ -6,7 +7,7 @@ const tiers = [
     name: "Basic",
     badge: "Tier 1",
     tagline: "Landing page limpa e direta.",
-    desc: "Hero impactante + serviços + FAQ + CTA. A versão essencial da Mutare, ideal para apresentações rápidas.",
+    desc: "Hero impactante + serviços + FAQ + CTA. A versão essencial da ZEDD, ideal para apresentações rápidas.",
     sections: ["Hero", "Serviços", "FAQ", "CTA", "Footer"],
     highlight: false,
   },
@@ -15,7 +16,7 @@ const tiers = [
     name: "Medium",
     badge: "Tier 2",
     tagline: "Conteúdo completo + prova social.",
-    desc: "Tudo do Basic com stats de credibilidade e seção sobre detalhada com diferenciais da Mutare.",
+    desc: "Tudo do Basic com stats de credibilidade e seção sobre detalhada com diferenciais da ZEDD.",
     sections: ["Hero", "Serviços", "Stats", "Sobre", "FAQ", "CTA", "Footer"],
     highlight: true,
   },
@@ -49,8 +50,8 @@ export default function Home() {
         className="absolute inset-0"
         style={{
           background: `
-            radial-gradient(ellipse 80% 60% at 20% 10%, rgba(45,27,142,0.45) 0%, transparent 60%),
-            radial-gradient(ellipse 60% 50% at 80% 80%, rgba(124,58,237,0.25) 0%, transparent 55%),
+            radial-gradient(ellipse 80% 60% at 20% 10%, rgba(var(--purple-900-rgb),0.45) 0%, transparent 60%),
+            radial-gradient(ellipse 60% 50% at 80% 80%, rgba(var(--purple-500-rgb),0.25) 0%, transparent 55%),
             var(--ink)
           `,
         }}
@@ -59,7 +60,7 @@ export default function Home() {
         className="absolute inset-0"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(124,58,237,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(124,58,237,0.05) 1px, transparent 1px)",
+            "linear-gradient(rgba(var(--purple-500-rgb),0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--purple-500-rgb),0.05) 1px, transparent 1px)",
           backgroundSize: "60px 60px",
           maskImage: "radial-gradient(ellipse 90% 90% at 50% 50%, black 20%, transparent 100%)",
         }}
@@ -72,8 +73,8 @@ export default function Home() {
             className="inline-flex items-center gap-2 rounded-full mb-6"
             style={{
               padding: "6px 16px",
-              background: "rgba(124,58,237,0.12)",
-              border: "1px solid rgba(124,58,237,0.3)",
+              background: "rgba(var(--purple-500-rgb),0.12)",
+              border: "1px solid rgba(var(--purple-500-rgb),0.3)",
               fontSize: "0.75rem",
               fontWeight: 600,
               letterSpacing: "0.12em",
@@ -81,12 +82,24 @@ export default function Home() {
               color: "var(--purple-300)",
             }}
           >
-            <img
-              src="/mutari-logo.jpg"
-              alt="Mutare"
-              style={{ width: 18, height: 18, borderRadius: "50%", objectFit: "cover" }}
-            />
-            Mutare Design Studio
+            <span
+              style={{
+                width: 18, height: 18,
+                borderRadius: "50%",
+                background: "var(--cream)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                flexShrink: 0,
+              }}
+            >
+              <img
+                src="/zedd-logo.png"
+                alt="ZEDD"
+                style={{ width: 11, height: 11, objectFit: "contain" }}
+              />
+            </span>
+            ZEDD
           </div>
           <h1
             style={{
@@ -102,7 +115,7 @@ export default function Home() {
             <br />
             <span
               style={{
-                background: "linear-gradient(90deg, #C4B5FD 0%, #9B6EF7 40%, #7C3AED 100%)",
+                background: `linear-gradient(90deg, ${colors.purple300} 0%, ${colors.purple400} 40%, ${colors.purple500} 100%)`,
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
                 backgroundClip: "text",
@@ -120,7 +133,7 @@ export default function Home() {
               lineHeight: 1.7,
             }}
           >
-            Visualize a landing da Mutare em 3 níveis diferentes de complexidade e seções.
+            Visualize a landing da ZEDD em 3 níveis diferentes de complexidade e seções.
           </p>
         </div>
 
@@ -143,13 +156,13 @@ export default function Home() {
                 overflow: "hidden",
                 ...(tier.highlight
                   ? {
-                      background: "linear-gradient(135deg, rgba(74,39,176,0.4) 0%, rgba(124,58,237,0.25) 100%)",
-                      border: "1px solid rgba(124,58,237,0.5)",
-                      boxShadow: "0 0 60px rgba(124,58,237,0.2)",
+                      background: "linear-gradient(135deg, rgba(var(--purple-700-rgb),0.4) 0%, rgba(var(--purple-500-rgb),0.25) 100%)",
+                      border: "1px solid rgba(var(--purple-500-rgb),0.5)",
+                      boxShadow: "0 0 60px rgba(var(--purple-500-rgb),0.2)",
                     }
                   : {
                       background: "rgba(255,255,255,0.025)",
-                      border: "1px solid rgba(124,58,237,0.15)",
+                      border: "1px solid rgba(var(--purple-500-rgb),0.15)",
                     }),
               }}
             >
@@ -159,7 +172,7 @@ export default function Home() {
                     position: "absolute",
                     top: 0, left: 0, right: 0,
                     height: 1,
-                    background: "linear-gradient(90deg, transparent, rgba(196,181,253,0.4), transparent)",
+                    background: "linear-gradient(90deg, transparent, rgba(var(--purple-300-rgb),0.4), transparent)",
                   }}
                 />
               )}
@@ -174,8 +187,8 @@ export default function Home() {
                   letterSpacing: "0.12em",
                   textTransform: "uppercase",
                   color: "var(--purple-300)",
-                  background: "rgba(124,58,237,0.15)",
-                  border: "1px solid rgba(124,58,237,0.25)",
+                  background: "rgba(var(--purple-500-rgb),0.15)",
+                  border: "1px solid rgba(var(--purple-500-rgb),0.25)",
                   marginBottom: 16,
                 }}
               >
@@ -240,7 +253,7 @@ export default function Home() {
                         fontWeight: 500,
                         color: "rgba(255,255,255,0.55)",
                         background: "rgba(255,255,255,0.05)",
-                        border: "1px solid rgba(124,58,237,0.15)",
+                        border: "1px solid rgba(var(--purple-500-rgb),0.15)",
                       }}
                     >
                       {s}
@@ -258,14 +271,14 @@ export default function Home() {
                   padding: "14px 24px",
                   ...(tier.highlight
                     ? {
-                        background: "var(--grad-main)",
-                        color: "#ffffff",
-                        boxShadow: "0 4px 30px rgba(124,58,237,0.4)",
+                        background: "var(--color-tertiary)",
+                        color: "var(--ink)",
+                        boxShadow: "0 4px 30px rgba(var(--tertiary-rgb),0.4)",
                       }
                     : {
                         background: "rgba(255,255,255,0.05)",
                         color: "rgba(255,255,255,0.8)",
-                        border: "1px solid rgba(124,58,237,0.3)",
+                        border: "1px solid rgba(var(--purple-500-rgb),0.3)",
                       }),
                 }}
               >

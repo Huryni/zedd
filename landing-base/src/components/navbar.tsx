@@ -29,38 +29,46 @@ export function Navbar() {
           height: 68,
           ...(scrolled
             ? {
-                background: "rgba(10, 6, 24, 0.85)",
+                background: "rgba(var(--ink-rgb), 0.85)",
                 backdropFilter: "blur(20px)",
                 WebkitBackdropFilter: "blur(20px)",
-                borderBottom: "1px solid rgba(124, 58, 237, 0.18)",
+                borderBottom: "1px solid rgba(var(--purple-500-rgb), 0.18)",
               }
             : {}),
         }}
       >
         <div className="flex items-center justify-between w-full max-w-[1160px] mx-auto">
           <a href="#" className="flex items-center gap-2.5 no-underline">
-            <img
-              src="/mutari-logo.jpg"
-              alt="Mutare"
+            <span
               style={{
                 height: 34,
                 width: 34,
                 borderRadius: "50%",
-                objectFit: "cover",
+                background: "var(--cream)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                flexShrink: 0,
                 boxShadow:
-                  "0 0 0 1px rgba(196,181,253,0.3), 0 0 16px rgba(124,58,237,0.35)",
+                  "0 0 0 1px rgba(var(--purple-300-rgb),0.3), 0 0 16px rgba(var(--purple-500-rgb),0.35)",
               }}
-            />
+            >
+              <img
+                src="/zedd-logo.png"
+                alt="ZEDD"
+                style={{ height: 20, width: 20, objectFit: "contain" }}
+              />
+            </span>
             <span
               style={{
                 fontFamily: "var(--font-display)",
                 fontWeight: 700,
                 fontSize: "1.1rem",
                 color: "#ffffff",
-                letterSpacing: "-0.01em",
+                letterSpacing: "0.02em",
               }}
             >
-              mutare
+              ZEDD
             </span>
           </a>
 
@@ -91,7 +99,7 @@ export function Navbar() {
 
           <a
             href="#contato"
-            className="hidden md:inline-flex items-center gap-2 no-underline transition-all duration-200"
+            className="hidden md:inline-flex items-center gap-2 no-underline transition-colors duration-500 relative overflow-hidden group"
             style={{
               padding: "10px 22px",
               borderRadius: 100,
@@ -99,12 +107,16 @@ export function Navbar() {
               fontSize: "0.875rem",
               fontWeight: 600,
               color: "#ffffff",
-              background: "var(--purple-500)",
-              border: "1px solid rgba(196,181,253,0.2)",
-              boxShadow: "0 0 24px rgba(124,58,237,0.4)",
+              border: "1px solid rgba(255,255,255,0.7)",
             }}
           >
-            Solicitar orçamento
+            <span
+              className="absolute inset-y-0 left-0 w-0 group-hover:w-full transition-all duration-500"
+              style={{ background: "var(--color-tertiary)" }}
+            />
+            <span className="relative z-[1] transition-colors duration-500 group-hover:text-[var(--ink)]">
+              Solicitar orçamento
+            </span>
           </a>
 
           <button
@@ -142,10 +154,10 @@ export function Navbar() {
             top: 68,
             paddingTop: 20,
             paddingBottom: 28,
-            background: "rgba(10, 6, 24, 0.97)",
+            background: "rgba(var(--ink-rgb), 0.97)",
             backdropFilter: "blur(20px)",
             WebkitBackdropFilter: "blur(20px)",
-            borderBottom: "1px solid rgba(124, 58, 237, 0.2)",
+            borderBottom: "1px solid rgba(var(--purple-500-rgb), 0.2)",
           }}
         >
           {navLinks.slice(0, 3).map(([href, label]) => (
@@ -155,7 +167,7 @@ export function Navbar() {
               onClick={closeMobile}
               className="py-3 no-underline transition-colors duration-200"
               style={{
-                borderBottom: "1px solid rgba(124,58,237,0.1)",
+                borderBottom: "1px solid rgba(var(--purple-500-rgb),0.1)",
                 fontFamily: "var(--font-display)",
                 fontSize: "1.05rem",
                 fontWeight: 600,

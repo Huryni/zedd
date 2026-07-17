@@ -14,8 +14,8 @@ const sections: SectionKey[] = [
 ];
 
 export const metadata = {
-  title: "Mutare — Hyper",
-  description: "Landing page Mutare nível Hyper: experiência completa com depoimentos e planos.",
+  title: "ZEDD — Hyper",
+  description: "Landing page ZEDD nível Hyper: experiência completa com depoimentos e planos.",
 };
 
 export default function HyperPage() {
