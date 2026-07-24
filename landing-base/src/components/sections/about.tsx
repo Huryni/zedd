@@ -190,35 +190,6 @@ export function About() {
               ))}
             </div>
           </div>
-
-          {/* Badge flutuante */}
-          <div
-            className="absolute"
-            style={{
-              bottom: -16, right: -16,
-              background: "#ffffff",
-              border: "1px solid rgba(var(--purple-500-rgb),0.15)",
-              borderRadius: 16,
-              padding: "14px 20px",
-              boxShadow: "0 8px 32px rgba(var(--purple-900-rgb),0.15)",
-            }}
-          >
-            <strong
-              style={{
-                display: "block",
-                fontFamily: "var(--font-display)",
-                fontSize: "1.4rem",
-                fontWeight: 900,
-                background: "var(--grad-main)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                backgroundClip: "text",
-              }}
-            >
-              Est. 2026
-            </strong>
-            <span style={{ fontSize: "0.72rem", color: "rgba(var(--ink-rgb),0.45)" }}>ZEDD</span>
-          </div>
         </div>
 
         {/* Text */}

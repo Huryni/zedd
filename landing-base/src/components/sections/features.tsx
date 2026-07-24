@@ -1,4 +1,6 @@
+import { cloneElement } from "react";
 import { colors } from "@/config/colors";
+import { CanvasRevealEffect } from "@/components/canvas-reveal-effect";
 
 const services = [
   {
@@ -53,41 +55,25 @@ const services = [
     desc: "Logo, paletas, tipografia e brandbook completo para sua marca ter presença profissional e coesa em todos os canais.",
     featured: false,
   },
-  {
-    color: "#34D399",
-    bgColor: "rgba(16,185,129,0.12)",
-    borderColor: "rgba(16,185,129,0.2)",
-    icon: (
-      <svg fill="none" stroke="currentColor" strokeWidth="1.75" viewBox="0 0 24 24" style={{ width: 24, height: 24 }}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M15 10l4.553-2.069A1 1 0 0121 8.845v6.31a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-      </svg>
-    ),
-    title: "Edição de Vídeo",
-    desc: "Reels, vídeos institucionais, motion e edições para redes sociais que geram engajamento real e alcance orgânico.",
-    featured: false,
-  },
-  {
-    color: colors.purple300,
-    bgColor: "rgba(var(--purple-300-rgb),0.12)",
-    borderColor: "rgba(var(--purple-300-rgb),0.2)",
-    icon: (
-      <svg fill="none" stroke="currentColor" strokeWidth="1.75" viewBox="0 0 24 24" style={{ width: 24, height: 24 }}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-      </svg>
-    ),
-    title: "E muito mais…",
-    desc: "Social media, automações, SEO, criação de conteúdo e consultoria estratégica para seu negócio crescer no digital.",
-    featured: true,
-  },
 ];
 
 export function Features() {
   return (
     <section
       id="servicos"
+      className="relative overflow-hidden"
       style={{ padding: "120px 24px", background: "var(--ink)" }}
     >
-      <div style={{ maxWidth: 1160, margin: "0 auto" }}>
+      {/* Fundo de partículas */}
+      <div className="absolute inset-0">
+        <CanvasRevealEffect
+          animationSpeed={2}
+          dotSize={3}
+          opacities={[0.06, 0.06, 0.08, 0.08, 0.1, 0.1, 0.12, 0.14, 0.16, 0.2]}
+        />
+      </div>
+
+      <div className="relative z-[2]" style={{ maxWidth: 1160, margin: "0 auto" }}>
         <div className="text-center mb-[72px]">
           <span className="eyebrow reveal">Serviços</span>
           <h2
@@ -120,54 +106,61 @@ export function Features() {
           {services.map((s, i) => (
             <div
               key={s.title}
-              className={`service-card reveal reveal-delay-${(i % 3) + 1} ${s.featured ? "service-card-featured" : ""}`}
+              className={`service-card group relative flex overflow-hidden rounded-[22px] reveal reveal-delay-${(i % 3) + 1}`}
+              style={{
+                padding: "1.5px",
+                background:
+                  "linear-gradient(135deg, rgba(223,194,255,0.55), rgba(176,99,255,0.12) 35%, rgba(42,16,80,0.7) 65%, rgba(13,10,23,0.9))",
+                ["--accent" as string]: s.color,
+                ["--accent-tint" as string]: `color-mix(in srgb, ${s.color} 35%, #170F2A 65%)`,
+              }}
             >
+              {/* reflexo especular no canto, simula o brilho de vidro */}
               <div
-                className="service-icon-wrap"
+                className="pointer-events-none absolute -top-2.5 -left-2.5 z-[2] h-8 w-8 rounded-full blur-[1px]"
                 style={{
-                  background: s.bgColor,
-                  borderColor: s.borderColor,
-                  color: s.color,
+                  background:
+                    "radial-gradient(ellipse at center, #ffffff, rgba(255,255,255,0.3), rgba(255,255,255,0.1), rgba(255,255,255,0) 70%)",
+                }}
+              />
+              {/* brilho de cor que vaza através do vidro desfocado — muda para a cor do ícone no hover */}
+              <div className="service-blob absolute z-0 -left-1/2 -top-1/2 h-48 w-56 opacity-40 blur-[50px]" />
+              <div
+                className="service-panel relative z-[1] flex w-full items-center justify-center rounded-[20.5px] p-6 backdrop-blur-xl overflow-hidden"
+                style={{
+                  boxShadow: "inset 0 1px 0 rgba(255,255,255,0.2), inset 0 0 30px rgba(255,255,255,0.02)",
                 }}
               >
-                <span style={{ color: s.color }}>{s.icon}</span>
-              </div>
-              <h3
-                style={{
-                  fontFamily: "var(--font-display)",
-                  fontSize: "1.2rem",
-                  fontWeight: 700,
-                  color: "#ffffff",
-                  marginBottom: 10,
-                  letterSpacing: "-0.01em",
-                }}
-              >
-                {s.title}
-              </h3>
-              <p
-                style={{
-                  fontSize: "0.9rem",
-                  color: s.featured ? "rgba(var(--purple-300-rgb),0.65)" : "rgba(255,255,255,0.45)",
-                  lineHeight: 1.7,
-                }}
-              >
-                {s.desc}
-              </p>
-              {s.featured && (
-                <a
-                  href="#contato"
-                  className="inline-flex items-center gap-1.5 no-underline transition-all duration-200"
+                {/* ícone gigante do serviço, atrás do título (embaçado + opacidade baixa) */}
+                <div
+                  className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.28] blur-[2px] transition-opacity duration-500 ease-out group-hover:opacity-0"
+                  style={{ color: s.color }}
+                >
+                  {cloneElement(s.icon, { style: { width: 168, height: 168 } })}
+                </div>
+                <h3
+                  className="pointer-events-none absolute inset-0 flex items-center justify-center px-2 text-center transition-all duration-500 ease-out group-hover:opacity-0 group-hover:blur-md"
                   style={{
-                    marginTop: 20,
                     fontFamily: "var(--font-display)",
-                    fontSize: "0.85rem",
-                    fontWeight: 600,
-                    color: "var(--purple-300)",
+                    fontSize: "1.2rem",
+                    fontWeight: 700,
+                    color: "#ffffff",
+                    letterSpacing: "-0.01em",
                   }}
                 >
-                  Conversar sobre seu projeto <span>→</span>
-                </a>
-              )}
+                  {s.title}
+                </h3>
+                <p
+                  className="pointer-events-none absolute inset-0 flex items-center justify-center px-2 text-center opacity-0 blur-md transition-all duration-500 ease-out group-hover:opacity-100 group-hover:blur-none"
+                  style={{
+                    fontSize: "1rem",
+                    color: "rgba(255,255,255,0.75)",
+                    lineHeight: 1.6,
+                  }}
+                >
+                  {s.desc}
+                </p>
+              </div>
             </div>
           ))}
         </div>

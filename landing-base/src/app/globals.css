@@ -97,56 +97,26 @@ h1, h2, h3, h4 {
 
 /* ─── SERVICES GRID ─────────────────────────────────────────────── */
 .service-card {
-  position: relative;
-  background: rgba(255,255,255,0.025);
-  border: 1px solid rgba(var(--purple-500-rgb),0.15);
-  border-radius: 20px;
-  padding: 36px 30px;
-  overflow: hidden;
-  transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s var(--ease-out-quart);
+  width: 100%;
+  height: 360px;
+  transition: transform 0.3s var(--ease-out-quart);
 }
-.service-card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(var(--purple-300-rgb),0.3), transparent);
-  opacity: 0;
-  transition: opacity 0.3s ease;
+.service-card:hover {
+  transform: translateY(-6px);
 }
-.service-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 20px;
-  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(var(--purple-500-rgb),0.1) 0%, transparent 70%);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
+.service-blob {
+  background: var(--purple-500);
+  transition: background 0.4s ease;
 }
-.service-card:hover { border-color: rgba(var(--purple-500-rgb),0.45); background: rgba(var(--purple-500-rgb),0.06); transform: translateY(-6px); }
-.service-card:hover::before { opacity: 1; }
-.service-card:hover::after  { opacity: 1; }
-
-.service-card-featured {
-  background: linear-gradient(135deg, rgba(var(--purple-700-rgb),0.3) 0%, rgba(var(--purple-500-rgb),0.2) 100%);
-  border-color: rgba(var(--purple-500-rgb),0.4);
+.service-card:hover .service-blob {
+  background: var(--accent);
 }
-
-.service-icon-wrap {
-  width: 52px; height: 52px;
-  border-radius: 14px;
-  background: rgba(var(--purple-500-rgb),0.15);
-  border: 1px solid rgba(var(--purple-500-rgb),0.25);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 24px;
-  transition: background 0.3s ease, box-shadow 0.3s ease;
+.service-panel {
+  background: rgba(23,15,42,0.45);
+  transition: background 0.4s ease;
 }
-.service-card:hover .service-icon-wrap {
-  filter: brightness(1.4);
-  box-shadow: 0 0 20px rgba(var(--purple-500-rgb),0.25);
+.service-card:hover .service-panel {
+  background: var(--accent-tint);
 }
 
 /* ─── STATS BAND ─────────────────────────────────────────────────── */
@@ -267,7 +237,7 @@ h1, h2, h3, h4 {
 
 /* Responsive service grid via CSS (não depende de Tailwind JIT no SSR) */
 .services-grid-responsive {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
 }
 @media (max-width: 1024px) {
   .services-grid-responsive { grid-template-columns: repeat(2, 1fr); }
@@ -276,9 +246,9 @@ h1, h2, h3, h4 {
   .services-grid-responsive { grid-template-columns: 1fr; }
 }
 
-.stats-grid-responsive { grid-template-columns: repeat(4, 1fr); }
+.stats-grid-responsive { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 640px) {
-  .stats-grid-responsive { grid-template-columns: repeat(2, 1fr); }
+  .stats-grid-responsive { grid-template-columns: 1fr; }
 }
 
 .about-grid-responsive {
